@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinPulse | Create Account</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/register.js" defer></script>
+</head>
+
+<body>
+
+    <main class="register-container">
+
+        <div class="register-card">
+
+            <h2 class="logo">FinPulse</h2>
+
+            <h1>Create Account</h1>
+
+            <p class="register-description">
+                Start taking control of your financial future.
+            </p>
+
+            <form id="registerForm">
+
+                <label for="name">First Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your first name"
+                    required
+                >
+
+                <label for="surname">Surname</label>
+                <input
+                    type="text"
+                    id="surname"
+                    name="surname"
+                    placeholder="Enter your surname"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                    minlength="8"
+                >
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p class="register-login-link">
+                Already have an account?
+                <a href="index.html">Sign in</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

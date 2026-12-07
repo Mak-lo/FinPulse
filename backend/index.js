@@ -1,19 +1,47 @@
-//loads .env to process.enc
+//loads .env to process.env
 require('dotenv').config();
 
 //creation of backend server
 const express = require('express');
 const cors = require('cors');
-const pool = require('./db')
+const pool = require('./db');
+
+//connecting our auth route to the main(importing the auth route)
+const authRoutes = require('./routes/authRoutes');
+
+//addin g sessions
+const session = require('express-session');
+const pgSession = require('connect-pg-simple')(session);
 
 const PORT = process.env.PORT || 5000;
 
 const app = express();
 
 //middleware
-app.use(cors());
+app.use(cors({
+    origin: 'http://127.0.0.1:5500',
+    credentials: true
+}));
 app.use(express.json());
 
+
+//use sessions
+app.use(session({
+    store: new pgSession({
+        pool:pool,
+        createTableIfMissing: true
+    }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 1000 * 60 * 60
+    }
+
+}));
+
+//use the routes
+app.use('/api/auth', authRoutes);
 //test route on page
 app.get('/', (req,res)=>{
     res.send('Finpulse server running!');
@@ -27,9 +55,11 @@ app.get('/testdb', async (req,res)=>{
         res.send("Database Connected at Time:" + result.rows[0].now);
 
     }catch(error){
-        console.log("Failed to connect database");
+        console.log('Database error', error.message);
         res.status(500).send('Database connection failed');
     }
 });
+
+
 //start the server
 app.listen(PORT, ()=>console.log(`Server running on http://localhost:${PORT}`));

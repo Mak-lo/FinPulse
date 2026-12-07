@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinPulse | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <main class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">FinPulse</h2>
+
+            <nav>
+                <p class="nav-heading">MENU</p>
+
+                <ul>
+                    <li class="active">Overview</li>
+                    <li>Transactions</li>
+                    <li>Budgets</li>
+                    <li>Savings Goals</li>
+                    <li>Alerts</li>
+                </ul>
+            </nav>
+
+            <button id="logoutButton">Log Out</button>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+        <section class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1 id="welcomeMessage">Dashboard</h1>
+                    <p>Here's an overview of your finances.</p>
+                </div>
+
+            </header>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <p>Total Balance</p>
+                    <h2 id="totalBalance">--</h2>
+                    <small>Your current balance</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Income This Month</p>
+                    <h2 id="totalIncome">--</h2>
+                    <small>Your monthly income</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Expenses This Month</p>
+                    <h2 id="totalExpenses">--</h2>
+                    <small>Your monthly expenses</small>
+                </div>
+
+                <div class="summary-card">
+                    <p>Savings Overview</p>
+                    <h2 id="totalSavings">--</h2>
+                    <small>Your total savings</small>
+                </div>
+
+            </section>
+
+
+            <!-- CHART AND SAVINGS GOAL -->
+            <section class="dashboard-middle">
+
+                <div class="dashboard-panel spending-panel">
+
+                    <h2>Income vs Expenses</h2>
+                    <p>Track your income and spending over time.</p>
+
+                    <div class="chart-container" id="monthlyChart">
+                        <p>Your monthly chart will appear here.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-panel goal-panel">
+
+                    <h2>Savings Goal Progress</h2>
+
+                    <h3 id="goalTarget">--</h3>
+
+                    <div class="goal-progress">
+                        <div class="goal-circle">
+                            <div class="goal-circle-inner">
+                                <strong id="goalSaved">--</strong>
+                                <span>Saved</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="goalPercentage">--</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT TRANSACTIONS AND BUDGETS -->
+            <section class="dashboard-bottom">
+
+                <div class="dashboard-panel transactions-panel">
+
+                    <h2>Recent Transactions</h2>
+
+                    <div id="recentTransactions">
+                        <p>Your recent transactions will appear here.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-panel budget-panel">
+
+                    <h2>Monthly Budget Overview</h2>
+
+                    <div class="budget-categories">
+
+                        <div class="budget-category">
+                            <h3>Groceries</h3>
+                            <p>-- / --</p>
+                        </div>
+
+                        <div class="budget-category">
+                            <h3>Transport</h3>
+                            <p>-- / --</p>
+                        </div>
+
+                        <div class="budget-category">
+                            <h3>Entertainment</h3>
+                            <p>-- / --</p>
+                        </div>
+
+                        <div class="budget-category">
+                            <h3>Other</h3>
+                            <p>-- / --</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

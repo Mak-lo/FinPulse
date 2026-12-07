@@ -1,0 +1,618 @@
+
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    background-color: #0B1120;
+}
+
+/* Left introduction panel */
+.intro-section {
+    padding: 10%;
+    display: flex;
+    align-items: center;
+    background-color: #0B1120;
+}
+
+.intro-section h1 {
+    font-size: 48px;
+    line-height: 1.2;
+}
+
+.intro-section p {
+    color: #94A3B8;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+/* Right login panel */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* Login card */
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background-color: #1E293B;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.login-card h1 {
+    text-align: center;
+    font-size: 32px;
+}
+
+.login-card > p {
+    color: #94A3B8;
+    text-align: center;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.login-card label {
+    color: #F8FAFC;
+}
+
+.login-card input {
+    padding: 14px;
+    background-color: #334155;
+    border: 1px solid #475569;
+    border-radius: 25px;
+    color: white;
+}
+
+.login-card button {
+    padding: 14px;
+    margin-top: 15px;
+    background-color: #10B981;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-link {
+    margin-top: 25px;
+}
+
+.register-link a {
+    color: #10B981;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-section {
+        padding: 50px 10%;
+    }
+
+    .intro-section h1 {
+        font-size: 36px;
+    }
+
+    .login-section {
+        padding: 30px 20px;
+    }
+}
+
+/* FinPulse logo */
+.logo {
+    color: #10B981;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Main introduction heading */
+.intro-section h1 {
+    color: #F8FAFC;
+}
+
+/* Introduction paragraph */
+.intro-section p {
+    color: #CBD5E1;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Final introduction message */
+.intro-message {
+    color: #10B981 !important;
+    font-weight: bold;
+}
+
+/* Sign In heading at the top of the card */
+.login-card h1 {
+    color: #F8FAFC;
+    font-weight: 700;
+}
+
+/* Text below Sign In */
+.login-description {
+    color: #CBD5E1 !important;
+}
+
+
+/* Registration page */
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background-color: #0B1120;
+}
+
+/* Registration card */
+.register-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background-color: #1E293B;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.register-card .logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.register-card h1 {
+    color: #F8FAFC;
+    text-align: center;
+}
+
+.register-description {
+    color: #CBD5E1;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Registration form */
+.register-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.register-card label {
+    color: #F8FAFC;
+}
+
+.register-card input {
+    padding: 14px;
+    background-color: #334155;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: white;
+}
+
+.register-card button {
+    padding: 14px;
+    margin-top: 15px;
+    background-color: #10B981;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-login-link {
+    color: #CBD5E1;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.register-login-link a {
+    color: #10B981;
+    text-decoration: none;
+}
+
+
+/* ==============================
+   DASHBOARD
+================================= */
+
+/* MAIN LAYOUT */
+
+.dashboard-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    background-color: #071C20;
+    color: #F8FAFC;
+    font-family: Arial, sans-serif;
+}
+
+
+/* ==============================
+   SIDEBAR
+================================= */
+
+.sidebar {
+    background-color: #041619;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #193438;
+}
+
+.sidebar .logo {
+    color: #10B981;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.nav-heading {
+    color: #82999A;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    color: #C5D4D3;
+    padding: 13px 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.sidebar li.active {
+    background-color: #123B35;
+    color: #34D399;
+    font-weight: bold;
+}
+
+.sidebar li:hover:not(.active) {
+    background-color: #102B2E;
+}
+
+.sidebar button {
+    margin-top: auto;
+    padding: 13px;
+    background-color: #123B35;
+    color: #34D399;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sidebar button:hover {
+    background-color: #1A5145;
+}
+
+
+/* ==============================
+   MAIN CONTENT
+================================= */
+
+.dashboard-main {
+    padding: 30px;
+    min-width: 0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    color: #F8FAFC;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #94A3A5;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   SUMMARY CARDS
+================================= */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.summary-card {
+    background-color: #1B3034;
+    border: 1px solid #263E41;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.summary-card p {
+    color: #B7C6C5;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.summary-card h2 {
+    color: #F8FAFC;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.summary-card small {
+    color: #34D399;
+    font-size: 11px;
+}
+
+
+/* ==============================
+   DASHBOARD PANELS
+================================= */
+
+.dashboard-middle {
+    display: grid;
+    grid-template-columns: 1.7fr 0.8fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.dashboard-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 18px;
+}
+
+.dashboard-panel {
+    background-color: #1B3034;
+    border: 1px solid #263E41;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.dashboard-panel h2 {
+    color: #F8FAFC;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.dashboard-panel > p {
+    color: #94A3A5;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   INCOME VS EXPENSES
+================================= */
+
+.spending-panel {
+    min-height: 290px;
+}
+
+.chart-container {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3A5;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   SAVINGS GOAL
+================================= */
+
+.goal-panel {
+    text-align: center;
+    min-height: 290px;
+}
+
+.goal-panel h2 {
+    text-align: left;
+}
+
+.goal-panel h3 {
+    color: #34D399;
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+.goal-progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.goal-circle {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #34D399 0deg 270deg,
+        #34494B 270deg 360deg
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(-90deg);
+}
+
+.goal-circle-inner {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background-color: #1B3034;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(90deg);
+}
+
+.goal-circle-inner strong {
+    color: #F8FAFC;
+    font-size: 19px;
+}
+
+.goal-circle-inner span {
+    color: #94A3A5;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.goal-panel > p {
+    color: #34D399;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   RECENT TRANSACTIONS
+================================= */
+
+.transactions-panel {
+    min-height: 220px;
+}
+
+#recentTransactions {
+    color: #94A3A5;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+
+/* ==============================
+   MONTHLY BUDGET OVERVIEW
+================================= */
+
+.budget-panel {
+    min-height: 220px;
+}
+
+.budget-categories {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.budget-category {
+    background-color: #243B3E;
+    padding: 15px 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.budget-category h3 {
+    color: #DCE7E5;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.budget-category p {
+    color: #34D399;
+    font-size: 11px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-middle {
+        grid-template-columns: 1.4fr 1fr;
+    }
+
+    .budget-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 20px;
+    }
+
+    .sidebar .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar li {
+        margin-bottom: 0;
+    }
+
+    .sidebar button {
+        margin-top: 20px;
+    }
+
+    .dashboard-main {
+        padding: 20px;
+    }
+
+    .dashboard-middle,
+    .dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
