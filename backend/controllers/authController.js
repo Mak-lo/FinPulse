@@ -48,13 +48,19 @@ const validateRegistrationInput = (name, surname, email, password) => {
 
 
 
-//Registration function
-const registerUser = async(req,res)=>{
-    try{
 
-        const {name,surname,email,password} = req.body;
+ // Registration function
+const registerUser = async (req, res) => {
 
-      // Validate registration information
+    // Declare the connection outside try so finally can access it
+    let client;
+    let transactionStarted = false;
+
+    try {
+
+        const { name, surname, email, password } = req.body;
+
+        // Validate registration information
         const validation = validateRegistrationInput(name, surname, email, password);
 
         if (validation.error) {
@@ -63,42 +69,92 @@ const registerUser = async(req,res)=>{
             });
         }
 
-        const {cleanName, cleanSurname, cleanEmail} = validation;
+        const { cleanName, cleanSurname, cleanEmail } = validation;
 
-        //checking if the email doesnt exist
+        // Check if the email already exists
         const existingUser = await pool.query(
-            'SELECT user_id FROM users WHERE email=$1',
+            'SELECT user_id FROM users WHERE email = $1',
             [cleanEmail]
         );
 
         if (existingUser.rows.length > 0) {
-         return res.status(409).json({
-             message: 'An account with this email already exists'
-        });
+            return res.status(409).json({
+                message: 'An account with this email already exists'
+            });
+        }
 
-}
-        const passwordHash = await bcrypt.hash(password,12);
+        // Hash the user's password
+        const passwordHash = await bcrypt.hash(password, 12);
 
-        const result = await pool.query(
-            `INSERT INTO users (name,surname,email,password_hash)
-            VALUES($1,$2,$3,$4)
-            RETURNING user_id,name,surname,email,created_at`,
-        [cleanName,cleanSurname,cleanEmail,passwordHash]
+        // Get a dedicated database connection for this transaction
+        client = await pool.connect();
+
+        // Start the database transaction
+        await client.query('BEGIN');
+        transactionStarted = true;
+
+        // Create the user's account
+        const result = await client.query(
+            `INSERT INTO users (name, surname, email, password_hash)
+             VALUES ($1, $2, $3, $4)
+             RETURNING user_id, name, surname, email, created_at`,
+            [cleanName, cleanSurname, cleanEmail, passwordHash]
         );
+
+        // Get the newly created user's ID
+        const newUser = result.rows[0];
+
+        // Create the default income and expense categories for this user
+        await client.query(
+            `INSERT INTO categories (user_id, category_name, category_type)
+             VALUES
+                ($1, 'Salary', 'income'),
+                ($1, 'Business', 'income'),
+                ($1, 'Other', 'income'),
+                ($1, 'Groceries', 'expense'),
+                ($1, 'Transport', 'expense'),
+                ($1, 'Rent', 'expense'),
+                ($1, 'Utilities', 'expense'),
+                ($1, 'Healthcare', 'expense'),
+                ($1, 'Education', 'expense'),
+                ($1, 'Entertainment', 'expense'),
+                ($1, 'Shopping', 'expense'),
+                ($1, 'Other', 'expense')`,
+            [newUser.user_id]
+        );
+
+        // Save the user account and categories together
+        await client.query('COMMIT');
+        transactionStarted = false;
 
         return res.status(201).json({
             message: 'Registered successfully',
-            user: result.rows[0]
-       });
-
-    }catch(error){
-        console.log(error.message);
-        return res.status(500).json({
-            message: "Failed to register you"
+            user: newUser
         });
+
+    } catch (error) {
+
+        // Undo database changes if the transaction has not been committed
+        if (client && transactionStarted) {
+            await client.query('ROLLBACK');
+            transactionStarted = false;
+        }
+
+        console.log(error.message);
+
+        return res.status(500).json({
+            message: 'Failed to register you'
+        });
+
+    } finally {
+
+        // Release the database connection back to the pool
+        if (client) {
+            client.release();
+        }
     }
-    
 };
+
 
 //login validation
 const validateLoginInput = (email, password) => {

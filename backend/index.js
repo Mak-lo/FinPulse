@@ -8,6 +8,10 @@ const pool = require('./db');
 
 //connecting our auth route to the main(importing the auth route)
 const authRoutes = require('./routes/authRoutes');
+//transaction route
+const transactionRoutes = require('./routes/transactionRoutes');
+//category routes
+const categoryRoutes = require('./routes/categoryRoutes');
 
 //addin g sessions
 const session = require('express-session');
@@ -42,6 +46,12 @@ app.use(session({
 
 //use the routes
 app.use('/api/auth', authRoutes);
+//use the trans route
+app.use('/api/transactions',transactionRoutes);
+//use category route
+app.use('/api/categories',categoryRoutes);
+
+
 //test route on page
 app.get('/', (req,res)=>{
     res.send('Finpulse server running!');

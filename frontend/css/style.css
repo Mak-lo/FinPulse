@@ -616,3 +616,193 @@
     }
 
 }
+
+/* Transaction table */
+.transaction-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.transaction-table th,
+.transaction-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5e5e5;
+    white-space: nowrap;
+}
+
+.transaction-table th {
+    font-weight: 600;
+    color: #666;
+}
+
+.transaction-table td {
+    font-size: 14px;
+}
+
+/* Income and expense labels */
+.transaction-table .income {
+    color: #16834a;
+    font-weight: 600;
+}
+
+.transaction-table .expense {
+    color: #d14343;
+    font-weight: 600;
+}
+
+/* Keep navigation links consistent with the original sidebar */
+.sidebar nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sidebar nav a:visited {
+    color: inherit;
+}
+
+.sidebar nav a:hover {
+    color: inherit;
+}
+
+
+/* ==============================
+   TRANSACTIONS PAGE
+================================= */
+
+/* Space between the transaction sections */
+.transaction-forms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Individual income and expense forms */
+.transaction-forms form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border-radius: 12px;
+    background-color: #243B3E;
+    border: 1px solid #355154;
+}
+
+/* Income form */
+#incomeForm {
+    border-top: 4px solid #10B981;
+}
+
+/* Expense form */
+#expenseForm {
+    border-top: 4px solid #D97777;
+}
+
+/* Form headings */
+.transaction-forms h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #F8FAFC;
+}
+
+/* Form labels */
+.transaction-forms label {
+    color: #C5D4D3;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Form input fields and dropdowns */
+.transaction-forms input,
+.transaction-forms select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background-color: #102B2E;
+    color: #F8FAFC;
+    border: 1px solid #355154;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+/* Input focus effect */
+.transaction-forms input:focus,
+.transaction-forms select:focus {
+    outline: none;
+    border-color: #10B981;
+}
+
+/* Income and expense buttons */
+.transaction-forms button {
+    padding: 12px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 7px;
+    color: #FFFFFF;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Income button */
+#incomeForm button {
+    background-color: #10B981;
+}
+
+/* Expense button */
+#expenseForm button {
+    background-color: #B45353;
+}
+
+/* Button hover effects */
+#incomeForm button:hover {
+    background-color: #059669;
+}
+
+#expenseForm button:hover {
+    background-color: #963F3F;
+}
+
+/* Remove number input arrows in Chrome, Edge and Safari */
+.transaction-forms input[type="number"]::-webkit-inner-spin-button,
+.transaction-forms input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Remove number input arrows in Firefox */
+.transaction-forms input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Separate transaction history from the forms */
+.transaction-table-wrapper {
+    margin-top: 15px;
+}
+
+/* Transaction table*/
+.transaction-table th,
+.transaction-table td {
+    border-bottom: 1px solid #355154;
+}
+
+.transaction-table th {
+    color: #94A3A5;
+}
+
+.transaction-table td {
+    color: #DCE7E5;
+}
+
+/* Mobile layout */
+@media (max-width: 850px) {
+    .transaction-forms {
+        grid-template-columns: 1fr;
+    }
+}

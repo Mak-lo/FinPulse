@@ -24,13 +24,19 @@
             <nav>
                 <p class="nav-heading">MENU</p>
 
-                <ul>
-                    <li class="active">Overview</li>
-                    <li>Transactions</li>
-                    <li>Budgets</li>
-                    <li>Savings Goals</li>
-                    <li>Alerts</li>
-                </ul>
+<ul>
+    <li class="active">
+        <a href="dashboard.html">Overview</a>
+    </li>
+
+    <li>
+        <a href="transactions.html">Transactions</a>
+    </li>
+
+    <li>Budgets</li>
+    <li>Savings Goals</li>
+    <li>Alerts</li>
+</ul>
             </nav>
 
             <button id="logoutButton">Log Out</button>
@@ -127,8 +133,30 @@
                     <h2>Recent Transactions</h2>
 
                     <div id="recentTransactions">
-                        <p>Your recent transactions will appear here.</p>
-                    </div>
+    <div class="transaction-table-wrapper">
+
+        <table class="transaction-table">
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionRows">
+                <tr>
+                    <td colspan="5">Loading transactions...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
 
                 </div>
 
