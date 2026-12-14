@@ -12,6 +12,8 @@ const authRoutes = require('./routes/authRoutes');
 const transactionRoutes = require('./routes/transactionRoutes');
 //category routes
 const categoryRoutes = require('./routes/categoryRoutes');
+//dash board
+const dashboardRoutes = require('./routes/dashboardRoutes');
 
 //addin g sessions
 const session = require('express-session');
@@ -50,6 +52,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api/transactions',transactionRoutes);
 //use category route
 app.use('/api/categories',categoryRoutes);
+//use dash
+app.use('/api/dashboard', dashboardRoutes);
+
 
 
 //test route on page

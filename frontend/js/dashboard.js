@@ -127,11 +127,14 @@ const checkUserSession = async () => {
 
         // Load the user's transaction history
 await loadTransactions();
+  // Load the dashboard financial summary
+await loadDashboardSummary();
 
     } catch (error) {
         console.log('Error checking user session:', error.message);
         window.location.href = 'index.html';
     }
+  
 };
 
 // Listen for logout button clicks
@@ -156,6 +159,54 @@ logoutButton.addEventListener('click', async () => {
     alert('Could not log out. Please try again.');
  }
  });
+
+
+// Function to retrieve and display the dashboard financial summary
+const loadDashboardSummary = async () => {
+    try {
+
+        // Request the financial summary from the backend
+        const response = await fetch(
+            'http://127.0.0.1:5000/api/dashboard/summary',
+            {
+                method: 'GET',
+                credentials: 'include'
+            }
+        );
+
+        // Check whether the request was successful
+        if (!response.ok) {
+            console.log('Could not load dashboard summary');
+            return;
+        }
+
+        // Convert the response into JavaScript data
+        const data = await response.json();
+
+        // Retrieve the income and expense totals
+        const totalIncome = Number(data.summary.total_income);
+        const totalExpenses = Number(data.summary.total_expenses);
+
+        // Calculate the remaining balance
+        const totalBalance = totalIncome - totalExpenses;
+
+        // Display the calculated figures on the dashboard
+        document.getElementById('totalIncome').textContent =
+            totalIncome.toFixed(2);
+
+        document.getElementById('totalExpenses').textContent =
+            totalExpenses.toFixed(2);
+
+        document.getElementById('totalBalance').textContent =
+            totalBalance.toFixed(2);
+
+    } catch (error) {
+
+        // Handle unexpected errors
+        console.log('Error loading dashboard summary:', error.message);
+    }
+};
+
 
 // Run the session check
 checkUserSession();

@@ -7,6 +7,9 @@ const expenseCategory = document.getElementById('expenseCategory');
 const transactionRows = document.getElementById('transactionRows');
 const logoutButton = document.getElementById('logoutButton');
 
+// Keep track of the transaction currently being edited
+let editingTransactionId = null;
+let editingTransactionType = null;
 
 // Set today's date in the date fields
 const today = new Date();
@@ -87,22 +90,28 @@ const submitTransaction = async (event, type) => {
     ).value;
 
     try {
-        const response = await fetch(
-            `http://127.0.0.1:5000/api/transactions/${type}`,
-            {
-                method: 'POST',
-                credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    amount,
-                    categoryId,
-                    description,
-                    transactionDate
-                })
-            }
-        );
+        // Check whether we are editing or adding a transaction
+const isEditing = editingTransactionId !== null;
+
+// Choose the correct API URL
+const url = isEditing
+    ? `http://127.0.0.1:5000/api/transactions/${editingTransactionId}`
+    : `http://127.0.0.1:5000/api/transactions/${type}`;
+
+// Send the request to the backend
+const response = await fetch(url, {
+    method: isEditing ? 'PUT' : 'POST',
+    credentials: 'include',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        amount,
+        categoryId,
+        description,
+        transactionDate
+    })
+});
 
         const data = await response.json();
 
@@ -116,11 +125,26 @@ const submitTransaction = async (event, type) => {
             return;
         }
 
-        alert(data.message);
+      alert(data.message);
 
-        // Clear the form after successful submission
-        const form = isIncome ? incomeForm : expenseForm;
-        form.reset();
+// Handle the form after a successful save
+if (isEditing) {
+
+    // Exit editing mode
+    resetEditMode();
+
+} else {
+
+    // Clear the form after adding a new transaction
+    const form = isIncome ? incomeForm : expenseForm;
+
+    form.reset();
+
+    // Set the date field back to today
+    document.getElementById(
+        isIncome ? 'incomeDate' : 'expenseDate'
+    ).value = localDate;
+}
 
         // Set the date field back to today
         document.getElementById(
@@ -134,6 +158,104 @@ const submitTransaction = async (event, type) => {
         console.log('Transaction submission error:', error.message);
         alert('Something went wrong. Please try again.');
     }
+};
+
+// Load an existing transaction into its form for editing
+const editTransaction = (transaction) => {
+
+    // Determine whether this is an income or expense
+    const isIncome = transaction.transaction_type === 'income';
+
+    // Get the correct form
+    const form = isIncome ? incomeForm : expenseForm;
+
+    // Remember which transaction is being edited
+    editingTransactionId = transaction.transaction_id;
+    editingTransactionType = transaction.transaction_type;
+
+    // Fill in the existing transaction details
+    document.getElementById(
+        isIncome ? 'incomeAmount' : 'expenseAmount'
+    ).value = transaction.amount;
+
+    document.getElementById(
+        isIncome ? 'incomeCategory' : 'expenseCategory'
+    ).value = transaction.category_id;
+
+    document.getElementById(
+        isIncome ? 'incomeDescription' : 'expenseDescription'
+    ).value = transaction.description || '';
+
+    document.getElementById(
+        isIncome ? 'incomeDate' : 'expenseDate'
+    ).value = transaction.transaction_date.slice(0, 10);
+
+    // Change the form heading and submit button
+    form.querySelector('h3').textContent =
+        isIncome ? 'Edit Income' : 'Edit Expense';
+
+    form.querySelector('button[type="submit"]').textContent =
+        'Save Changes';
+
+    // Create a Cancel button if one doesn't already exist
+    if (!form.querySelector('.cancel-edit-button')) {
+
+        const cancelButton = document.createElement('button');
+
+        cancelButton.type = 'button';
+        cancelButton.textContent = 'Cancel';
+        cancelButton.classList.add('cancel-edit-button');
+
+        cancelButton.addEventListener('click', () => {
+            resetEditMode();
+        });
+
+        form.appendChild(cancelButton);
+    }
+
+    // Bring the selected form into view
+    form.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+};
+
+
+// Reset the form after editing or cancelling
+const resetEditMode = () => {
+
+    const form = editingTransactionType === 'income'
+        ? incomeForm
+        : expenseForm;
+
+    if (form) {
+        form.reset();
+
+        form.querySelector('h3').textContent =
+            editingTransactionType === 'income'
+                ? 'Add Income'
+                : 'Add Expense';
+
+        form.querySelector('button[type="submit"]').textContent =
+            editingTransactionType === 'income'
+                ? 'Add Income'
+                : 'Add Expense';
+
+        const cancelButton = form.querySelector('.cancel-edit-button');
+
+        if (cancelButton) {
+            cancelButton.remove();
+        }
+
+        document.getElementById(
+            editingTransactionType === 'income'
+                ? 'incomeDate'
+                : 'expenseDate'
+        ).value = localDate;
+    }
+
+    editingTransactionId = null;
+    editingTransactionType = null;
 };
 
 
@@ -164,7 +286,7 @@ const loadTransactions = async () => {
             const row = document.createElement('tr');
             const cell = document.createElement('td');
 
-            cell.colSpan = 5;
+            cell.colSpan = 6;
             cell.textContent = "You haven't recorded any transactions yet.";
 
             row.appendChild(cell);
@@ -206,6 +328,71 @@ const loadTransactions = async () => {
             typeCell.textContent = transaction.transaction_type;
             typeCell.classList.add(transaction.transaction_type);
 
+            // Create the Actions cell
+const actionsCell = document.createElement('td');
+
+// Create the Edit button
+const editButton = document.createElement('button');
+editButton.textContent = 'Edit';
+editButton.classList.add('edit-button');
+
+// Create the Delete button
+const deleteButton = document.createElement('button');
+deleteButton.textContent = 'Delete';
+deleteButton.classList.add('delete-button');
+
+// Handle the Edit button click
+editButton.addEventListener('click', () => {
+    editTransaction(transaction);
+});
+
+// Handle the Delete button click
+deleteButton.addEventListener('click', async () => {
+
+    // Ask the user to confirm deletion
+    const confirmed = confirm(
+        'Are you sure you want to delete this transaction?'
+    );
+
+    // Stop if the user selects Cancel
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://127.0.0.1:5000/api/transactions/${transaction.transaction_id}`,
+            {
+                method: 'DELETE',
+                credentials: 'include'
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = 'index.html';
+            return;
+        }
+
+        if (!response.ok) {
+            alert(data.message || 'Could not delete transaction.');
+            return;
+        }
+
+        alert(data.message);
+
+        // Refresh the transaction history
+        await loadTransactions();
+
+    } catch (error) {
+        console.log('Transaction deletion error:', error.message);
+        alert('Something went wrong while deleting the transaction.');
+    }
+});
+// Add both buttons to the Actions cell
+actionsCell.append(editButton, deleteButton);
+
             const amountCell = document.createElement('td');
             amountCell.textContent = formattedAmount;
             amountCell.classList.add(transaction.transaction_type);
@@ -215,7 +402,8 @@ const loadTransactions = async () => {
                 descriptionCell,
                 categoryCell,
                 typeCell,
-                amountCell
+                amountCell,
+                actionsCell
             );
 
             transactionRows.appendChild(row);
@@ -226,7 +414,7 @@ const loadTransactions = async () => {
 
         transactionRows.innerHTML = `
             <tr>
-                <td colspan="5">Could not load transaction history.</td>
+                <td colspan="6">Could not load transaction history.</td>
             </tr>
         `;
     }

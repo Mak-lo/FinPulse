@@ -806,3 +806,45 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Transaction action buttons */
+.edit-button {
+    background-color: #0D9488;
+    color: #FFFFFF;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.edit-button:hover {
+    background-color: #0F766E;
+}
+
+.delete-button {
+    background-color: #B45353;
+    color: #FFFFFF;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: #963F3F;
+}
+
+/* Cancel transaction editing */
+.cancel-edit-button {
+    background-color: #475569;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.cancel-edit-button:hover {
+    background-color: #334155;
+}
