@@ -40,7 +40,8 @@ app.use(cors({
 }));
 app.use(express.json());
 
-
+// Trust Render's proxy so secure session cookies work.
+app.set('trust proxy', 1);
 //use sessions
 app.use(session({
     store: new pgSession({
