@@ -88,9 +88,9 @@ Open the frontend using a local development server, such as the Live Server exte
 <img width="1847" height="742" alt="image" src="https://github.com/user-attachments/assets/dc0ec0c5-40aa-429f-8c0d-36e87540ea5b" />
 
 
-## Deployment
+## Live Demo
 
-Deployment information and the live application link will be provided once deployment is complete.
+Try FinPulse here: https://finpulse-frontend-fw8f.onrender.com
 
 ## Author
 
