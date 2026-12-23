@@ -1,6 +1,120 @@
 //import the databsase 
 const pool = require('../db');
 
+// Check whether an expense has triggered a budget alert
+const checkBudgetAlerts = async (userId, categoryId, transactionDate, expenseAmount) => {
+    try {
+        // Find the user's budget for the month of the expense
+        const budgetResult = await pool.query(
+            `SELECT budget_id, budget_month, total_limit
+             FROM budgets
+             WHERE user_id = $1
+             AND budget_month >= DATE_TRUNC('month', $2::date)::date
+             AND budget_month < (DATE_TRUNC('month', $2::date) + INTERVAL '1 month')::date`,
+            [userId, transactionDate]
+        );
+
+        for (const budget of budgetResult.rows) {
+            // Calculate total expenses for this budget month
+            const spendingResult = await pool.query(
+                `SELECT COALESCE(SUM(amount), 0) AS total_spent
+                 FROM transactions
+                 WHERE user_id = $1
+                 AND transaction_type = 'expense'
+                 AND transaction_date >= DATE_TRUNC('month', $2::date)::date
+                 AND transaction_date < (DATE_TRUNC('month', $2::date) + INTERVAL '1 month')::date`,
+                [userId, transactionDate]
+            );
+
+            const currentSpent = Number(spendingResult.rows[0].total_spent);
+            const previousSpent = currentSpent - expenseAmount;
+            const budgetLimit = Number(budget.total_limit);
+
+            // Check whether the overall budget crossed a warning threshold
+            let alertType = null;
+            let message = null;
+
+            if (previousSpent < budgetLimit && currentSpent >= budgetLimit) {
+                alertType = 'budget_exceeded';
+                message = 'You have reached or exceeded your monthly budget limit.';
+            } else if (
+                previousSpent < budgetLimit * 0.8 &&
+                currentSpent >= budgetLimit * 0.8
+            ) {
+                alertType = 'budget_warning';
+                message = 'You have used at least 80% of your monthly budget.';
+            }
+
+            if (alertType) {
+                await pool.query(
+                    `INSERT INTO alerts (user_id, alert_type, message)
+                     VALUES ($1, $2, $3)`,
+                    [userId, alertType, message]
+                );
+            }
+
+            // Check whether this expense crossed its category budget limit
+            const categoryBudgetResult = await pool.query(
+                `SELECT cb.limit_amount, c.category_name
+                 FROM category_budgets cb
+                 INNER JOIN categories c
+                    ON cb.category_id = c.category_id
+                 WHERE cb.budget_id = $1
+                 AND cb.category_id = $2`,
+                [budget.budget_id, categoryId]
+            );
+
+            if (categoryBudgetResult.rows.length > 0) {
+                const categoryBudget = categoryBudgetResult.rows[0];
+
+                const categorySpendingResult = await pool.query(
+                    `SELECT COALESCE(SUM(amount), 0) AS total_spent
+                     FROM transactions
+                     WHERE user_id = $1
+                     AND category_id = $2
+                     AND transaction_type = 'expense'
+                     AND transaction_date >= DATE_TRUNC('month', $3::date)::date
+                     AND transaction_date < (DATE_TRUNC('month', $3::date) + INTERVAL '1 month')::date`,
+                    [userId, categoryId, transactionDate]
+                );
+
+                const categorySpent = Number(categorySpendingResult.rows[0].total_spent);
+                const previousCategorySpent = categorySpent - expenseAmount;
+                const categoryLimit = Number(categoryBudget.limit_amount);
+
+                let categoryAlertType = null;
+                let categoryMessage = null;
+
+                if (
+                    previousCategorySpent < categoryLimit &&
+                    categorySpent >= categoryLimit
+                ) {
+                    categoryAlertType = 'budget_exceeded';
+                    categoryMessage = `You have reached or exceeded your ${categoryBudget.category_name} budget limit.`;
+                } else if (
+                    previousCategorySpent < categoryLimit * 0.8 &&
+                    categorySpent >= categoryLimit * 0.8
+                ) {
+                    categoryAlertType = 'budget_warning';
+                    categoryMessage = `You have used at least 80% of your ${categoryBudget.category_name} budget.`;
+                }
+
+                if (categoryAlertType) {
+                    await pool.query(
+                        `INSERT INTO alerts (user_id, alert_type, message)
+                         VALUES ($1, $2, $3)`,
+                        [userId, categoryAlertType, categoryMessage]
+                    );
+                }
+            }
+        }
+    } catch (error) {
+        // Alert errors should not prevent a successfully saved expense
+        console.log('Budget alert error:', error.message);
+    }
+};
+
+
 const addIncome = async(req,res)=>{
     try{
         const {amount,categoryId,description,transactionDate}=req.body;
@@ -151,6 +265,14 @@ const addExpense = async (req, res) => {
                 description && description.trim() !== '' ? description.trim() : null,
                 transactionDate
             ]
+        );
+
+                // Check whether this expense triggered any budget alerts
+        await checkBudgetAlerts(
+            userId,
+            selectedCategoryId,
+            transactionDate,
+            expenseAmount
         );
 
         // Send the newly created expense transaction back

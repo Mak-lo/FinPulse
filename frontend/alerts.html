@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinPulse | Alerts</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/alertBadge.js" defer></script>
+    <script src="js/alerts.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar navigation -->
+        <aside class="sidebar">
+            <h2>FinPulse</h2>
+
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Overview</a></li>
+                    <li><a href="transactions.html">Transactions</a></li>
+                    <li><a href="budgets.html">Budgets</a></li>
+                    <li><a href="savings.html">Savings Goals</a></li>
+                   <li>
+    <a href="alerts.html">
+        Alerts
+        <span id="unreadAlertBadge" class="notification-badge" hidden></span>
+    </a>
+</li>
+                </ul>
+            </nav>
+
+            <button id="logoutButton" type="button">Logout</button>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <h1>Alerts</h1>
+                <p id="welcomeMessage">Welcome!</p>
+            </header>
+
+            <section class="dashboard-panel alerts-panel">
+
+                <div class="alerts-heading">
+                    <div>
+                        <h2>Your Notifications</h2>
+                        <p id="unreadCount">Loading alerts...</p>
+                    </div>
+
+                    <button id="markAllReadButton" type="button">
+                        Mark All as Read
+                    </button>
+                </div>
+
+                <p id="alertsMessage"></p>
+
+                <div id="alertsList">
+                    Loading your alerts...
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

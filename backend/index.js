@@ -14,7 +14,12 @@ const transactionRoutes = require('./routes/transactionRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
 //dash board
 const dashboardRoutes = require('./routes/dashboardRoutes');
-
+//import budget route
+const budgetRoutes = require('./routes/budgetRoutes');
+//import savings route
+const savingsRoutes = require('./routes/savingsRoutes');
+//import alerts route
+const alertsRoutes = require('./routes/alertsRoutes');
 //addin g sessions
 const session = require('express-session');
 const pgSession = require('connect-pg-simple')(session);
@@ -54,7 +59,12 @@ app.use('/api/transactions',transactionRoutes);
 app.use('/api/categories',categoryRoutes);
 //use dash
 app.use('/api/dashboard', dashboardRoutes);
-
+//use budget roiute
+app.use('/api/budgets',budgetRoutes);
+//add the savings route
+app.use('/api/savings', savingsRoutes);
+//add alertb route
+app.use('/api/alerts', alertsRoutes);
 
 
 //test route on page

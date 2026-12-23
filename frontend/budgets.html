@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinPulse | Budgets</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/alertBadge.js" defer></script>
+    <script src="js/budgets.js" defer></script>
+</head>
+
+<body>
+
+    <main class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">FinPulse</h2>
+
+            <nav>
+                <p class="nav-heading">MENU</p>
+
+                <ul>
+                    <li>
+                        <a href="dashboard.html">Overview</a>
+                    </li>
+
+                    <li>
+                        <a href="transactions.html">Transactions</a>
+                    </li>
+
+                    <li class="active">
+                        <a href="budgets.html">Budgets</a>
+                    </li>
+                     <li >
+                        <a href="savings.html">Savings Goals </a>
+                    </li>
+
+                    <li>
+    <a href="alerts.html">
+        Alerts
+        <span id="unreadAlertBadge" class="notification-badge" hidden></span>
+    </a>
+</li>
+
+
+                    
+                </ul>
+            </nav>
+
+            <button id="logoutButton">Log Out</button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <section class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1 id="welcomeMessage">My Budgets</h1>
+                    <p>Plan your monthly spending and track your limits.</p>
+                </div>
+            </header>
+
+
+            <!-- CREATE BUDGET FORM -->
+            <section class="dashboard-panel">
+
+                <h2 id="budgetFormHeading">Create Monthly Budget</h2>
+
+                <form id="budgetForm" class="budget-form">
+
+                    <div>
+                        <label for="budgetMonth">Budget Month</label>
+                        <input
+                            type="month"
+                            id="budgetMonth"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="totalLimit">Total Budget Limit</label>
+                        <input
+                            type="number"
+                            id="totalLimit"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter total budget"
+                            required
+                        >
+                    </div>
+
+                    <h3>Category Allocations</h3>
+
+                    <div id="categoryAllocations">
+                        <!-- Category fields will be loaded using JavaScript -->
+                    </div>
+
+                    <p id="budgetMessage"></p>
+
+                    <button type="submit" id="saveBudgetButton">
+                        Save Budget
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEditButton"
+                        class="cancel-edit-button"
+                        hidden
+                    >
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- BUDGET PROGRESS -->
+            <section class="dashboard-panel budget-progress-panel">
+
+                <h2>My Monthly Budgets</h2>
+
+                <div id="budgetsList">
+                    <p>Loading your budgets...</p>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -454,6 +454,7 @@ logoutButton.addEventListener('click', async () => {
         alert('Could not log out. Please try again.');
     }
 });
+  
 
 
 // Load the page data when the page opens

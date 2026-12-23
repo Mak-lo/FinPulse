@@ -282,6 +282,12 @@
     transition: background-color 0.2s;
 }
 
+.sidebar li a {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+}
 .sidebar li.active {
     background-color: #123B35;
     color: #34D399;
@@ -659,8 +665,10 @@
 
 /* Keep navigation links consistent with the original sidebar */
 .sidebar nav a {
+    display: block;
     color: inherit;
     text-decoration: none;
+    width: 100%;
 }
 
 .sidebar nav a:visited {
@@ -847,4 +855,748 @@
 
 .cancel-edit-button:hover {
     background-color: #334155;
+}
+
+
+/* ==============================
+   BUDGETS PAGE
+================================= */
+
+/* Budget form layout */
+.budget-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.budget-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.budget-form label {
+    color: #C5D4D3;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.budget-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background-color: #102B2E;
+    color: #F8FAFC;
+    border: 1px solid #355154;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.budget-form input:focus {
+    outline: none;
+    border-color: #10B981;
+}
+
+.budget-form h3 {
+    color: #F8FAFC;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* Category allocation fields */
+#categoryAllocations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.allocation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Budget form buttons */
+.budget-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #10B981;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.budget-form button:hover {
+    background-color: #059669;
+}
+
+.budget-form .cancel-edit-button {
+    background-color: #475569;
+}
+
+.budget-form .cancel-edit-button:hover {
+    background-color: #334155;
+}
+
+#budgetMessage {
+    color: #FCA5A5;
+    font-size: 13px;
+}
+
+/* Saved budget cards */
+.budget-progress-panel {
+    margin-top: 20px;
+}
+
+.saved-budget-card {
+    background-color: #243B3E;
+    border: 1px solid #355154;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.saved-budget-card h3 {
+    color: #34D399;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.saved-budget-card > p {
+    color: #C5D4D3;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Overall budget progress bar */
+.budget-progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #102B2E;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0 20px;
+}
+
+.budget-progress-fill {
+    height: 100%;
+    background-color: #10B981;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* Category spending */
+.saved-budget-card h4 {
+    color: #F8FAFC;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.saved-category-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.saved-category-item {
+    background-color: #1B3034;
+    padding: 13px;
+    border-radius: 8px;
+}
+
+.saved-category-item strong {
+    color: #DCE7E5;
+    font-size: 13px;
+}
+
+.saved-category-item p {
+    color: #34D399;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+    #categoryAllocations {
+        grid-template-columns: 1fr;
+    }
+
+    .saved-category-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .saved-category-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Remove number input arrows */
+.budget-form input[type="number"]::-webkit-inner-spin-button,
+.budget-form input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.budget-form input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+
+
+/* ==============================
+   SAVINGS GOALS PAGE
+============================== */
+
+#savingsForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 650px;
+}
+
+#savingsForm label {
+    display: block;
+    margin-bottom: 8px;
+    color: #C5D4D3;
+    font-size: 14px;
+}
+
+#savingsForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #193438;
+    border-radius: 8px;
+    background-color: #0B2023;
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+#savingsForm input:focus {
+    outline: none;
+    border-color: #34D399;
+}
+
+#savingsMessage {
+    color: #34D399;
+    font-size: 14px;
+}
+
+#savingsGoalsList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+#savingsGoalsList .dashboard-panel {
+    margin: 0;
+    padding: 22px;
+    border: 1px solid #193438;
+    border-radius: 12px;
+    background-color: #0B2023;
+}
+
+#savingsGoalsList h3 {
+    color: #34D399;
+    margin-bottom: 15px;
+}
+
+#savingsGoalsList p {
+    color: #C5D4D3;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+#savingsGoalsList progress {
+    width: 100%;
+    height: 12px;
+    accent-color: #34D399;
+    margin: 10px 0;
+}
+
+#savingsGoalsList form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+#savingsGoalsList form input {
+    flex: 1;
+    min-width: 130px;
+    padding: 11px;
+    border: 1px solid #193438;
+    border-radius: 8px;
+    background-color: #041619;
+    color: #FFFFFF;
+}
+
+#savingsGoalsList form button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #123B35;
+    color: #34D399;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#savingsGoalsList form button:hover {
+    background-color: #1A5147;
+}
+
+
+/* ==============================
+   ALERTS PAGE
+============================== */
+
+.alerts-panel {
+    margin-top: 25px;
+}
+
+.alerts-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.alerts-heading h2 {
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+.alerts-heading p {
+    color: #C5D4D3;
+    font-size: 14px;
+}
+
+#markAllReadButton,
+.alert-card button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #123B35;
+    color: #34D399;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#markAllReadButton:hover,
+.alert-card button:hover {
+    background-color: #1A5147;
+}
+
+#markAllReadButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#alertsMessage {
+    color: #34D399;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+#alertsList {
+    display: grid;
+    gap: 15px;
+}
+
+.alert-card {
+    padding: 20px;
+    border: 1px solid #193438;
+    border-radius: 10px;
+    background-color: #0B2023;
+}
+
+.alert-card h3 {
+    color: #34D399;
+    margin-bottom: 10px;
+}
+
+.alert-card p {
+    color: #C5D4D3;
+    margin-bottom: 12px;
+}
+
+.alert-card small {
+    display: block;
+    color: #8FA7A5;
+    margin-bottom: 12px;
+}
+
+.alert-card.unread-alert {
+    border-left: 4px solid #34D399;
+}
+
+.alert-card.read-alert {
+    opacity: 0.7;
+}
+
+.alert-status {
+    display: inline-block;
+    margin-right: 12px;
+    color: #C5D4D3;
+    font-size: 12px;
+}
+
+.alert-card button {
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .alerts-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* ============================= */
+/* RECEIPT SCANNER */
+/* ============================= */
+
+.receipt-panel {
+    margin-top: 25px;
+}
+
+.receipt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.receipt-header h2 {
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+.receipt-header p {
+    color: #A9BCB9;
+    font-size: 14px;
+}
+
+.receipt-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #123B35;
+    color: #34D399;
+    font-weight: bold;
+}
+
+.receipt-upload-area {
+    padding: 25px;
+    border: 1px dashed #34756A;
+    border-radius: 12px;
+    background: #0B2023;
+}
+
+.receipt-upload-area label {
+    display: block;
+    color: #FFFFFF;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.receipt-upload-area input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #294744;
+    border-radius: 8px;
+    background: #102B2D;
+    color: #FFFFFF;
+}
+
+.receipt-upload-area p {
+    color: #8FA7A5;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+#scanReceiptButton {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #34D399;
+    color: #06251F;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#scanReceiptButton:hover {
+    background: #6EE7B7;
+}
+
+#scanReceiptButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#ocrStatus {
+    margin-top: 18px;
+    color: #34D399;
+    font-size: 14px;
+}
+
+.receipt-preview {
+    margin-top: 22px;
+}
+
+.receipt-preview h3 {
+    color: #FFFFFF;
+    margin-bottom: 10px;
+}
+
+.receipt-preview textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #294744;
+    border-radius: 8px;
+    background: #0B2023;
+    color: #C5D4D3;
+    resize: vertical;
+}
+
+
+/* ============================= */
+/* RECEIPT CONFIRMATION DIALOG */
+/* ============================= */
+
+.receipt-dialog {
+    width: min(520px, calc(100% - 30px));
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #294744;
+    border-radius: 16px;
+    background: #102326;
+    color: #FFFFFF;
+}
+
+.receipt-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.receipt-dialog-content {
+    padding: 25px;
+}
+
+.receipt-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.receipt-dialog-header h2 {
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+.receipt-dialog-header p {
+    color: #A9BCB9;
+    font-size: 13px;
+}
+
+.dialog-close {
+    border: none;
+    background: transparent;
+    color: #A9BCB9;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.receipt-review-fields {
+    display: grid;
+    gap: 17px;
+}
+
+.receipt-review-fields label {
+    display: block;
+    color: #C5D4D3;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.receipt-review-fields input,
+.receipt-review-fields select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #294744;
+    border-radius: 8px;
+    background: #0B2023;
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+.receipt-review-fields input:focus,
+.receipt-review-fields select:focus {
+    outline: none;
+    border-color: #34D399;
+}
+
+.receipt-review-note {
+    margin-top: 20px;
+    color: #8FA7A5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.receipt-dialog-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.receipt-dialog-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#cancelReceiptButton {
+    background: #294744;
+    color: #FFFFFF;
+}
+
+#confirmReceiptButton {
+    background: #34D399;
+    color: #06251F;
+}
+
+#confirmReceiptButton:hover {
+    background: #6EE7B7;
+}
+
+@media (max-width: 600px) {
+
+    .receipt-header {
+        align-items: flex-start;
+    }
+
+    .receipt-upload-area {
+        padding: 18px;
+    }
+
+    .receipt-dialog-content {
+        padding: 20px;
+    }
+
+    .receipt-dialog-actions {
+        flex-direction: column;
+    }
+}
+
+/* Dashboard chart sizing */
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    margin-top: 15px;
+}
+
+/* Budget progress bars */
+.budget-category progress {
+    height: 10px;
+    margin-top: 8px;
+}
+
+
+
+/* Unread notification badge */
+.notification-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background-color: #0ec95f;
+    color:rgb(19, 20, 20);
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.notification-badge[hidden] {
+    display: none;
+}
+
+/* First-time welcome pop-up */
+.welcome-dialog {
+    width: 90%;
+    max-width: 460px;
+    padding: 0;
+    margin: auto;
+    border: 1px solid #34756A;
+    border-radius: 14px;
+    background: #102326;
+    color: #FFFFFF;
+}
+
+.welcome-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.welcome-dialog-content {
+    position: relative;
+    padding: 35px;
+}
+
+.welcome-dialog-content h2 {
+    color: #34D399;
+    margin-top: 0;
+}
+
+.welcome-dialog-content p {
+    color: #A9BCB9;
+    line-height: 1.7;
+}
+
+.welcome-dialog-content a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 20px;
+    background: #34D399;
+    color: #102326;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.welcome-dialog-content a:hover {
+    background: #6EE7B7;
+}
+
+.welcome-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: #A9BCB9;
+    font-size: 25px;
+    cursor: pointer;
 }

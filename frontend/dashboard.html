@@ -9,7 +9,12 @@
     <title>FinPulse | Dashboard</title>
 
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/dashboard.js" defer></script>
+    <!-- Chart.js for dashboard charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Dashboard JavaScript -->
+ <script src="js/alertBadge.js" defer></script>
+<script src="js/dashboard.js" defer></script>
 </head>
 
 <body>
@@ -32,10 +37,18 @@
     <li>
         <a href="transactions.html">Transactions</a>
     </li>
-
-    <li>Budgets</li>
-    <li>Savings Goals</li>
-    <li>Alerts</li>
+<li>
+    <a href="budgets.html">Budgets</a>
+</li>
+    <li >
+                        <a href="savings.html">Savings Goals </a>
+                    </li>
+<li>
+    <a href="alerts.html">
+        Alerts
+        <span id="unreadAlertBadge" class="notification-badge" hidden></span>
+    </a>
+</li>
 </ul>
             </nav>
 
@@ -58,8 +71,10 @@
             </header>
 
 
-            <!-- SUMMARY CARDS -->
-            <section class="summary-cards">
+
+<!-- SUMMARY CARDS -->
+<section class="summary-cards">
+            
 
                 <div class="summary-card">
                     <p>Total Balance</p>
@@ -68,7 +83,7 @@
                 </div>
 
                 <div class="summary-card">
-                    <p><p>Total Income</p></p>
+                    <p>Total Income</p>
                     <h2 id="totalIncome">--</h2>
                     <small>Your monthly income</small>
                 </div>
@@ -89,40 +104,34 @@
 
 
             <!-- CHART AND SAVINGS GOAL -->
-            <section class="dashboard-middle">
+          <!-- CHARTS AND SAVINGS GOAL -->
+<section class="dashboard-middle">
 
-                <div class="dashboard-panel spending-panel">
+    <div class="dashboard-panel spending-panel">
 
-                    <h2>Income vs Expenses</h2>
-                    <p>Track your income and spending over time.</p>
+        <h2>Income vs Expenses</h2>
+        <p>Track your income and spending over time.</p>
 
-                    <div class="chart-container" id="monthlyChart">
-                        <p>Your monthly chart will appear here.</p>
-                    </div>
+        <div class="chart-container">
+            <canvas id="monthlyChart"></canvas>
+        </div>
 
-                </div>
+    </div>
 
+    <div class="dashboard-panel spending-panel">
 
-                <div class="dashboard-panel goal-panel">
+        <h2>Expense Breakdown</h2>
+        <p>See where your money is going.</p>
 
-                    <h2>Savings Goal Progress</h2>
+        <div class="chart-container">
+            <canvas id="expenseChart"></canvas>
+        </div>
 
-                    <h3 id="goalTarget">--</h3>
+    </div>
 
-                    <div class="goal-progress">
-                        <div class="goal-circle">
-                            <div class="goal-circle-inner">
-                                <strong id="goalSaved">--</strong>
-                                <span>Saved</span>
-                            </div>
-                        </div>
-                    </div>
+  
 
-                    <p id="goalPercentage">--</p>
-
-                </div>
-
-            </section>
+</section>
 
 
             <!-- RECENT TRANSACTIONS AND BUDGETS -->
@@ -165,30 +174,11 @@
 
                     <h2>Monthly Budget Overview</h2>
 
-                    <div class="budget-categories">
+                    <div class="budget-categories" id="budgetCategories">
 
-                        <div class="budget-category">
-                            <h3>Groceries</h3>
-                            <p>-- / --</p>
-                        </div>
+    <p>Loading budget information...</p>
 
-                        <div class="budget-category">
-                            <h3>Transport</h3>
-                            <p>-- / --</p>
-                        </div>
-
-                        <div class="budget-category">
-                            <h3>Entertainment</h3>
-                            <p>-- / --</p>
-                        </div>
-
-                        <div class="budget-category">
-                            <h3>Other</h3>
-                            <p>-- / --</p>
-                        </div>
-
-                    </div>
-
+</div>
                 </div>
 
             </section>
@@ -196,6 +186,35 @@
         </section>
 
     </main>
+    <!-- First-time welcome pop-up -->
+<dialog id="welcomeDialog" class="welcome-dialog">
+
+    <div class="welcome-dialog-content">
+
+        <button type="button" id="closeWelcomeDialog" class="welcome-close">
+            &times;
+        </button>
+
+        <h2>Welcome to FinPulse!</h2>
+
+        <p>
+            Your personal finance journey starts here.
+            FinPulse helps you manage your income, expenses and savings
+            all in one place.
+        </p>
+
+        <p>
+            Start by recording your first transaction and exploring
+            the tools available on your dashboard.
+        </p>
+
+        <a href="transactions.html" id="welcomeTransactionsLink">
+            Go to Transactions
+        </a>
+
+    </div>
+
+</dialog>
 
 </body>
 

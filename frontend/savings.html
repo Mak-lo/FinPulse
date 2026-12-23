@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinPulse | Savings Goals</title>
+
+    
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/alertBadge.js" defer></script>
+    <script src="js/savings.js" defer></script>
+</head>
+
+<body>
+
+    <main class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">FinPulse</h2>
+
+            <nav>
+                <p class="nav-heading">MENU</p>
+
+                <ul>
+                    <li><a href="dashboard.html">Overview</a></li>
+                    <li><a href="transactions.html">Transactions</a></li>
+                    <li><a href="budgets.html">Budgets</a></li>
+                    <li class="active"><a href="savings.html">Savings Goals</a></li>
+                     <li>
+    <a href="alerts.html">
+        Alerts
+        <span id="unreadAlertBadge" class="notification-badge" hidden></span>
+    </a>
+</li>
+                </ul>
+            </nav>
+
+            <button id="logoutButton">Log Out</button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <section class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Savings Goals</h1>
+                    <p>Set targets, save towards them and track your progress.</p>
+                </div>
+            </header>
+
+            <!-- CREATE GOAL FORM -->
+            <section class="dashboard-panel">
+
+                <h2>Create a Savings Goal</h2>
+
+                <form id="savingsForm">
+
+                    <div>
+                        <label for="goalName">Goal Name</label>
+                        <input
+                            type="text"
+                            id="goalName"
+                            placeholder="e.g. Laptop Fund"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="targetAmount">Target Amount</label>
+                        <input
+                            type="number"
+                            id="targetAmount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter target amount"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="targetDate">Target Date (Optional)</label>
+                        <input type="date" id="targetDate">
+                    </div>
+
+                    <p id="savingsMessage"></p>
+
+                    <button type="submit" id="saveGoalButton">
+                        Create Goal
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- SAVINGS GOALS LIST -->
+            <section class="dashboard-panel">
+
+                <h2>My Savings Goals</h2>
+
+                <div id="savingsGoalsList">
+                    <p>Loading your savings goals...</p>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
