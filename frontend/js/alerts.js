@@ -7,7 +7,7 @@ const alertsMessage = document.getElementById('alertsMessage');
 const unreadCount = document.getElementById('unreadCount');
 const markAllReadButton = document.getElementById('markAllReadButton');
 
-const API_URL = 'http://127.0.0.1:5000/api';
+const API_URL = 'https://finpulse-fxe5.onrender.com/api';
 
 // Check whether the user is logged in
 const checkUserSession = async () => {

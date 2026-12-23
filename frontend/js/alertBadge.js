@@ -5,7 +5,7 @@ const unreadAlertBadge = document.getElementById('unreadAlertBadge');
 const loadUnreadAlertCount = async () => {
     try {
         const response = await fetch(
-            'http://127.0.0.1:5000/api/alerts',
+            'https://finpulse-fxe5.onrender.com/api/alerts',
             {
                 method: 'GET',
                 credentials: 'include'

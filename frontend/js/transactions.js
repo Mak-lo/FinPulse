@@ -26,7 +26,7 @@ document.getElementById('expenseDate').value = localDate;
 // Retrieve categories from the database
 const loadCategories = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/categories', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/categories', {
             method: 'GET',
             credentials: 'include'
         });
@@ -95,8 +95,8 @@ const isEditing = editingTransactionId !== null;
 
 // Choose the correct API URL
 const url = isEditing
-    ? `http://127.0.0.1:5000/api/transactions/${editingTransactionId}`
-    : `http://127.0.0.1:5000/api/transactions/${type}`;
+    ? `https://finpulse-fxe5.onrender.com/api/transactions/${editingTransactionId}`
+    : `https://finpulse-fxe5.onrender.com/api/transactions/${type}`;
 
 // Send the request to the backend
 const response = await fetch(url, {
@@ -262,7 +262,7 @@ const resetEditMode = () => {
 // Retrieve the user's transaction history
 const loadTransactions = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/transactions', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/transactions', {
             method: 'GET',
             credentials: 'include'
         });
@@ -361,7 +361,7 @@ deleteButton.addEventListener('click', async () => {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:5000/api/transactions/${transaction.transaction_id}`,
+            `https://finpulse-fxe5.onrender.com/api/transactions/${transaction.transaction_id}`,
             {
                 method: 'DELETE',
                 credentials: 'include'
@@ -436,7 +436,7 @@ expenseForm.addEventListener('submit', (event) => {
 // Handle logout
 logoutButton.addEventListener('click', async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/auth/logout', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/auth/logout', {
             method: 'POST',
             credentials: 'include'
         });

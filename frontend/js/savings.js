@@ -23,7 +23,7 @@ const createSavingsGoal = async (event) => {
     }
 
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/savings', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/savings', {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -59,7 +59,7 @@ const createSavingsGoal = async (event) => {
 // Retrieve and display savings goals
 const loadSavingsGoals = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/savings', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/savings', {
             method: 'GET',
             credentials: 'include'
         });
@@ -98,7 +98,7 @@ const loadSavingsGoals = async () => {
 const displaySavingsGoal = async (goal) => {
     try {
         const response = await fetch(
-            `http://127.0.0.1:5000/api/savings/${goal.goal_id}/progress`,
+            `https://finpulse-fxe5.onrender.com/api/savings/${goal.goal_id}/progress`,
             {
                 method: 'GET',
                 credentials: 'include'
@@ -190,7 +190,7 @@ const displaySavingsGoal = async (goal) => {
 
             try {
                 const contributionResponse = await fetch(
-                    `http://127.0.0.1:5000/api/savings/${goal.goal_id}/contributions`,
+                    `https://finpulse-fxe5.onrender.com/api/savings/${goal.goal_id}/contributions`,
                     {
                         method: 'POST',
                         credentials: 'include',
@@ -241,7 +241,7 @@ const displaySavingsGoal = async (goal) => {
 // Check whether the user is logged in
 const checkUserSession = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/auth/me', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/auth/me', {
             method: 'GET',
             credentials: 'include'
         });
@@ -263,7 +263,7 @@ const checkUserSession = async () => {
 // Log out
 logoutButton.addEventListener('click', async () => {
     try {
-        await fetch('http://127.0.0.1:5000/api/auth/logout', {
+        await fetch('https://finpulse-fxe5.onrender.com/api/auth/logout', {
             method: 'POST',
             credentials: 'include'
         });

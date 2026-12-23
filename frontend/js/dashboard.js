@@ -29,7 +29,7 @@ const formatAmount = (amount) => {
 const checkUserSession = async () => {
     try {
         const response = await fetch(
-            'http://127.0.0.1:5000/api/auth/me',
+            'https://finpulse-fxe5.onrender.com/api/auth/me',
             {
                 method: 'GET',
                 credentials: 'include'
@@ -85,7 +85,7 @@ const loadDashboard = async () => {
 const loadTransactions = async () => {
     try {
         const response = await fetch(
-            'http://127.0.0.1:5000/api/transactions',
+            'https://finpulse-fxe5.onrender.com/api/transactions',
             {
                 method: 'GET',
                 credentials: 'include'
@@ -192,7 +192,7 @@ const loadTransactions = async () => {
 const loadDashboardSummary = async () => {
     try {
         const response = await fetch(
-            'http://127.0.0.1:5000/api/dashboard/summary',
+            'https://finpulse-fxe5.onrender.com/api/dashboard/summary',
             {
                 method: 'GET',
                 credentials: 'include'
@@ -372,7 +372,7 @@ const createExpenseChart = (transactions) => {
 const loadSavingsOverview = async () => {
     try {
         const response = await fetch(
-            'http://127.0.0.1:5000/api/savings',
+            'https://finpulse-fxe5.onrender.com/api/savings',
             {
                 method: 'GET',
                 credentials: 'include'
@@ -393,7 +393,7 @@ const loadSavingsOverview = async () => {
         // Get the saved amount for each goal
         for (const goal of goals) {
             const progressResponse = await fetch(
-                `http://127.0.0.1:5000/api/savings/${goal.goal_id}/progress`,
+                `https://finpulse-fxe5.onrender.com/api/savings/${goal.goal_id}/progress`,
                 {
                     method: 'GET',
                     credentials: 'include'
@@ -422,7 +422,7 @@ const loadSavingsOverview = async () => {
 const loadBudgetOverview = async () => {
     try {
         const response = await fetch(
-            'http://127.0.0.1:5000/api/budgets',
+            'https://finpulse-fxe5.onrender.com/api/budgets',
             {
                 method: 'GET',
                 credentials: 'include'
@@ -455,7 +455,7 @@ const loadBudgetOverview = async () => {
         }
 
         const progressResponse = await fetch(
-            `http://127.0.0.1:5000/api/budgets/progress/${currentBudget.budget_id}`,
+            `https://finpulse-fxe5.onrender.com/api/budgets/progress/${currentBudget.budget_id}`,
             {
                 method: 'GET',
                 credentials: 'include'
@@ -524,7 +524,7 @@ const loadBudgetOverview = async () => {
 logoutButton.addEventListener('click', async () => {
     try {
         const response = await fetch(
-            'http://127.0.0.1:5000/api/auth/logout',
+            'https://finpulse-fxe5.onrender.com/api/auth/logout',
             {
                 method: 'POST',
                 credentials: 'include'

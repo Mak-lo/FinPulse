@@ -22,7 +22,7 @@ let expenseCategories = [];
 // Check whether the user is logged in
 const checkUserSession = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/auth/me', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/auth/me', {
             method: 'GET',
             credentials: 'include'
         });
@@ -50,7 +50,7 @@ const checkUserSession = async () => {
 // Retrieve the user's expense categories
 const loadCategories = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/categories', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/categories', {
             method: 'GET',
             credentials: 'include'
         });
@@ -98,7 +98,7 @@ const loadCategories = async () => {
 // Retrieve all monthly budgets
 const loadBudgets = async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/budgets', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/budgets', {
             method: 'GET',
             credentials: 'include'
         });
@@ -133,7 +133,7 @@ const loadBudgets = async () => {
 const loadBudgetProgress = async (budgetId) => {
     try {
         const response = await fetch(
-            `http://127.0.0.1:5000/api/budgets/progress/${budgetId}`,
+            `https://finpulse-fxe5.onrender.com/api/budgets/progress/${budgetId}`,
             {
                 method: 'GET',
                 credentials: 'include'
@@ -287,8 +287,8 @@ budgetForm.addEventListener('submit', async (event) => {
 
     // Choose POST for creating and PUT for updating
     const url = editingBudgetId
-        ? `http://127.0.0.1:5000/api/budgets/${editingBudgetId}`
-        : 'http://127.0.0.1:5000/api/budgets';
+        ? `https://finpulse-fxe5.onrender.com/api/budgets/${editingBudgetId}`
+        : 'https://finpulse-fxe5.onrender.com/api/budgets';
 
     const method = editingBudgetId ? 'PUT' : 'POST';
 
@@ -366,7 +366,7 @@ const deleteBudget = async (budgetId) => {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:5000/api/budgets/${budgetId}`,
+            `https://finpulse-fxe5.onrender.com/api/budgets/${budgetId}`,
             {
                 method: 'DELETE',
                 credentials: 'include'
@@ -412,7 +412,7 @@ cancelEditButton.addEventListener('click', resetBudgetForm);
 // Log out the user
 logoutButton.addEventListener('click', async () => {
     try {
-        const response = await fetch('http://127.0.0.1:5000/api/auth/logout', {
+        const response = await fetch('https://finpulse-fxe5.onrender.com/api/auth/logout', {
             method: 'POST',
             credentials: 'include'
         });
